@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>佳宁亚飞</title>
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --surface-glass: rgba(22, 22, 30, 0.55);
+            --surface-glass-hover: rgba(28, 28, 38, 0.65);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glass-focus: rgba(255, 255, 255, 0.16);
+            --text-primary: #e8e8f0;
+            --text-secondary: #b0b0c0;
+            --accent-1: #8b5cf6;
+            --accent-2: #6366f1;
+            --accent-3: #a78bfa;
+            --accent-glow: rgba(139, 92, 246, 0.35);
+            --danger: #f87171;
+            --danger-glow: rgba(248, 113, 113, 0.4);
+            --success: #34d399;
+            --success-glow: rgba(52, 211, 153, 0.35);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 60px var(--accent-glow), 0 0 120px rgba(99, 102, 241, 0.2);
+            --font-display: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+            --font-body: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --transition-spring: cubic-bezier(0.22, 0.9, 0.18, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-body);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            touch-action: manipulation;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* ============ 背景层 ============ */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.5;
+            will-change: transform;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .bg-orb-1 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, rgba(99, 102, 241, 0.2) 40%, transparent 70%);
+            top: -8%;
+            left: -15%;
+            animation: floatOrb1 14s infinite alternate;
+        }
+
+        .bg-orb-2 {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.5) 0%, rgba(139, 92, 246, 0.15) 40%, transparent 70%);
+            bottom: -10%;
+            right: -12%;
+            animation: floatOrb2 16s infinite alternate;
+        }
+
+        .bg-orb-3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.45) 0%, rgba(139, 92, 246, 0.1) 40%, transparent 70%);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: floatOrb3 18s infinite alternate;
+        }
+
+        .bg-orb-4 {
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(248, 113, 113, 0.3) 0%, rgba(248, 113, 113, 0.05) 40%, transparent 70%);
+            top: 55%;
+            left: 25%;
+            animation: floatOrb4 20s infinite alternate;
+        }
+
+        .bg-noise {
+            position: absolute;
+            inset: 0;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            pointer-events: none;
+        }
+
+        @keyframes floatOrb1 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(40px, 30px) scale(1.15);
+            }
+            50% {
+                transform: translate(-20px, 60px) scale(0.9);
+            }
+            75% {
+                transform: translate(30px, -15px) scale(1.1);
+            }
+            100% {
+                transform: translate(-10px, 40px) scale(1.05);
+            }
+        }
+
+        @keyframes floatOrb2 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(-35px, -25px) scale(1.12);
+            }
+            50% {
+                transform: translate(25px, -50px) scale(0.88);
+            }
+            75% {
+                transform: translate(-20px, 20px) scale(1.08);
+            }
+            100% {
+                transform: translate(15px, -30px) scale(1.03);
+            }
+        }
+
+        @keyframes floatOrb3 {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            33% {
+                transform: translate(-45%, -55%) scale(1.2);
+            }
+            66% {
+                transform: translate(-55%, -42%) scale(0.85);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes floatOrb4 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            30% {
+                transform: translate(-30px, 25px) scale(1.25);
+            }
+            60% {
+                transform: translate(20px, -20px) scale(0.8);
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        /* ============ 主容器 ============ */
+        .main-container {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+        }
+
+        /* ============ 遮罩层 ============ */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s var(--transition-smooth);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ============ 玻璃弹窗卡片 ============ */
+        .glass-modal {
+            background: var(--surface-glass);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px 24px;
+            box-shadow: var(--shadow-glass), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transform: translateY(30px) scale(0.92);
+            opacity: 0;
+            transition: transform 0.5s var(--transition-bouncy), opacity 0.4s var(--transition-smooth);
+            will-change: transform, opacity;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overlay.active .glass-modal {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* 玻璃卡片顶部微光条 */
+        .glass-modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            border-radius: 1px;
+            pointer-events: none;
+        }
+
+        /* 玻璃卡片内部微光 */
+        .glass-modal::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border-radius: calc(var(--radius-xl) - 1px);
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glass-modal .modal-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        .glass-modal .modal-icon.warning {
+            background: rgba(248, 113, 113, 0.2);
+            border-color: rgba(248, 113, 113, 0.3);
+            animation: iconPulseDanger 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), 0 0 60px rgba(99, 102, 241, 0.3);
+            }
+        }
+
+        @keyframes iconPulseDanger {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(248, 113, 113, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(248, 113, 113, 0.6), 0 0 60px rgba(248, 113, 113, 0.3);
+            }
+        }
+
+        .glass-modal h2 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .glass-modal p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            letter-spacing: 0.01em;
+        }
+
+        .glass-modal .btn-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ============ 玻璃按钮 ============ */
+        .btn-glass {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            border: 1px solid var(--border-glass);
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: var(--text-primary);
+            transition: all 0.35s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+            min-width: 80px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+            will-change: transform;
+        }
+
+        .btn-glass::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            transition: opacity 0.3s;
+            opacity: 0.6;
+        }
+
+        .btn-glass:active {
+            transform: scale(0.94);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s var(--transition-smooth), box-shadow 0.15s var(--transition-smooth);
+            background: var(--surface-glass-hover);
+            border-color: var(--border-glass-focus);
+        }
+
+        .btn-glass.btn-primary {
+            background: rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.45);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.25), 0 0 0 1px rgba(139, 92, 246, 0.1) inset;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .btn-glass.btn-primary:active {
+            background: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 2px 12px rgba(139, 92, 246, 0.4);
+            transform: scale(0.94);
+        }
+
+        .btn-glass.btn-danger {
+            background: rgba(248, 113, 113, 0.25);
+            border-color: rgba(248, 113, 113, 0.4);
+            box-shadow: 0 4px 20px rgba(248, 113, 113, 0.2), 0 0 0 1px rgba(248, 113, 113, 0.08) inset;
+            color: #fecaca;
+            font-weight: 700;
+        }
+
+        .btn-glass.btn-danger:active {
+            background: rgba(248, 113, 113, 0.45);
+            box-shadow: 0 2px 12px rgba(248, 113, 113, 0.35);
+            transform: scale(0.94);
+        }
+
+        .btn-glass.btn-success {
+            background: rgba(52, 211, 153, 0.25);
+            border-color: rgba(52, 211, 153, 0.4);
+            box-shadow: 0 4px 20px rgba(52, 211, 153, 0.2), 0 0 0 1px rgba(52, 211, 153, 0.08) inset;
+            color: #d1fae5;
+            font-weight: 700;
+        }
+
+        .btn-glass.btn-success:active {
+            background: rgba(52, 211, 153, 0.45);
+            box-shadow: 0 2px 12px rgba(52, 211, 153, 0.35);
+            transform: scale(0.94);
+        }
+
+        /* 液体波纹效果 */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: rippleEffect 0.7s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ============ 主内容区 ============ */
+        .main-content {
+            z-index: 5;
+            pointer-events: auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s var(--transition-smooth), transform 0.6s var(--transition-bouncy);
+            display: none;
+        }
+
+        .main-content.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-content .hero-card {
+            background: var(--surface-glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            padding: 32px 24px 28px;
+            box-shadow: var(--shadow-glass), var(--shadow-glow), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            position: relative;
+            overflow: hidden;
+            max-width: 420px;
+            width: 90vw;
+            margin: 0 auto;
+        }
+
+        .main-content .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            border-radius: 1px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .main-content .hero-card::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border-radius: calc(var(--radius-xl) - 1px);
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .main-content .hero-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-content .hero-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #e8e8f0 0%, #c4b5fd 40%, #a78bfa 70%, #e8e8f0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .main-content .hero-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.03em;
+            margin-bottom: 24px;
+            opacity: 0.7;
+        }
+
+        .main-content .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (max-width: 380px) {
+            .main-content .btn-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .main-content .btn-group .btn-glass {
+                width: 100%;
+            }
+            .glass-modal .btn-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .glass-modal .btn-row .btn-glass {
+                width: 100%;
+            }
+            .main-content .hero-title {
+                font-size: 1.6rem;
+            }
+            .glass-modal h2 {
+                font-size: 1.15rem;
+            }
+            .glass-modal {
+                padding: 22px 16px 18px;
+            }
+            .glass-modal .modal-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+                margin-bottom: 12px;
+            }
+        }
+
+        /* ============ Toast提示 ============ */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            z-index: 100;
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 50px;
+            padding: 14px 24px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            box-shadow: var(--shadow-glass);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.5s var(--transition-bouncy), opacity 0.4s var(--transition-smooth);
+            white-space: nowrap;
+            text-align: center;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .toast.toast-danger {
+            border-color: rgba(248, 113, 113, 0.5);
+            box-shadow: 0 8px 32px rgba(248, 113, 113, 0.3);
+            color: #fecaca;
+        }
+
+        .toast.toast-success {
+            border-color: rgba(52, 211, 153, 0.5);
+            box-shadow: 0 8px 32px rgba(52, 211, 153, 0.3);
+            color: #d1fae5;
+        }
+
+        /* ============ 抖动动画 ============ */
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            10% {
+                transform: translateX(-8px);
+            }
+            20% {
+                transform: translateX(8px);
+            }
+            30% {
+                transform: translateX(-6px);
+            }
+            40% {
+                transform: translateX(6px);
+            }
+            50% {
+                transform: translateX(-4px);
+            }
+            60% {
+                transform: translateX(4px);
+            }
+            70% {
+                transform: translateX(-2px);
+            }
+            80% {
+                transform: translateX(2px);
+            }
+            90% {
+                transform: translateX(-1px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.7s var(--transition-smooth);
+        }
+
+        /* ============ 弹窗特殊状态 ============ */
+        .overlay.persistent .glass-modal {
+            animation: gentlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%,
+            100% {
+                box-shadow: var(--shadow-glass), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            }
+            50% {
+                box-shadow: var(--shadow-glass), 0 0 50px rgba(139, 92, 246, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+            }
+        }
+
+        /* ============ 响应式微调 ============ */
+        @media (min-width: 768px) {
+            .glass-modal {
+                padding: 34px 30px 28px;
+            }
+            .glass-modal h2 {
+                font-size: 1.5rem;
+            }
+            .glass-modal p {
+                font-size: 1rem;
+            }
+            .btn-glass {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+            .main-content .hero-title {
+                font-size: 2.3rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .glass-modal {
+                padding: 18px 14px 16px;
+                border-radius: var(--radius-lg);
+            }
+            .glass-modal h2 {
+                font-size: 1.05rem;
+            }
+            .glass-modal p {
+                font-size: 0.82rem;
+                margin-bottom: 14px;
+            }
+            .btn-glass {
+                padding: 11px 18px;
+                font-size: 0.85rem;
+                min-height: 42px;
+            }
+            .main-content .hero-card {
+                padding: 22px 16px 20px;
+            }
+            .main-content .hero-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* 安全区域适配 */
+        @supports(padding: env(safe-area-inset-bottom)) {
+            .toast {
+                bottom: calc(40px + env(safe-area-inset-bottom));
+            }
+            .main-container {
+                padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+            }
+            .overlay {
+                padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 背景层 ==================== -->
+    <div class="bg-layer">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-orb bg-orb-4"></div>
+        <div class="bg-noise"></div>
+    </div>
+
+    <!-- ==================== 主容器（主内容） ==================== -->
+    <div class="main-container">
+        <div class="main-content" id="mainContent">
+            <div class="hero-card">
+                <h1 class="hero-title">对，我是你爹</h1>
+                <p class="hero-subtitle">请选择一个选项</p>
+                <div class="btn-group">
+                    <button class="btn-glass btn-success" id="btnAgree" onclick="handleAgree()">
+                        <span>✓</span>&nbsp;同意
+                    </button>
+                    <button class="btn-glass btn-primary" id="btnConfirm" onclick="handleConfirm()">
+                        <span>●</span>&nbsp;确定
+                    </button>
+                    <button class="btn-glass btn-danger" id="btnDisagree" onclick="handleDisagree()">
+                        <span>✕</span>&nbsp;不同意
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 弹窗1：所有权声明 ==================== -->
+    <div class="overlay active" id="overlay1">
+        <div class="glass-modal" id="modal1">
+            <div class="modal-icon">🔒</div>
+            <h2>提示</h2>
+            <p>此网站为<strong>佳宁亚飞</strong>所有</p>
+            <div class="btn-row">
+                <button class="btn-glass btn-primary" id="btnModal1Ok" onclick="onModal1Confirm()">
+                    确定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 弹窗2：是否确定打开 ==================== -->
+    <div class="overlay" id="overlay2">
+        <div class="glass-modal" id="modal2">
+            <div class="modal-icon warning">⚠️</div>
+            <h2>确认</h2>
+            <p>是否确定打开此网页？</p>
+            <div class="btn-row">
+                <button class="btn-glass btn-primary" id="btnModal2Ok" onclick="onModal2Confirm()">
+                    确定
+                </button>
+                <button class="btn-glass" id="btnModal2Cancel" onclick="onModal2Cancel()">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 弹窗3：不同意结果 ==================== -->
+    <div class="overlay" id="overlayDisagree">
+        <div class="glass-modal" id="modalDisagree">
+            <div class="modal-icon warning">😤</div>
+            <h2>你不同意牛魔呢</h2>
+            <p style="font-size:1.1rem;font-weight:700;color:#fecaca;">我就是你爹</p>
+            <div class="btn-row">
+                <button class="btn-glass btn-primary" onclick="closeDisagreeModal()">
+                    知道了
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Toast ==================== -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function() {
+            // ============ DOM 引用 ============
+            const overlay1 = document.getElementById('overlay1');
+            const overlay2 = document.getElementById('overlay2');
+            const overlayDisagree = document.getElementById('overlayDisagree');
+            const modal1 = document.getElementById('modal1');
+            const modal2 = document.getElementById('modal2');
+            const modalDisagree = document.getElementById('modalDisagree');
+            const mainContent = document.getElementById('mainContent');
+            const toast = document.getElementById('toast');
+
+            let cancelCount = 0;
+            let toastTimer = null;
+            let isTransitioning = false;
+
+            // ============ 工具函数 ============
+            function showToast(message, type = '') {
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.textContent = message;
+                toast.className = 'toast ' + type + ' show';
+                toastTimer = setTimeout(() => {
+                    toast.className = 'toast';
+                    toastTimer = null;
+                }, 2500);
+            }
+
+            function addRipple(e, button) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX || e.touches?.[0]?.clientX || rect.left + rect.width / 2) - rect
+                .left - size / 2 + 'px';
+                ripple.style.top = (e.clientY || e.touches?.[0]?.clientY || rect.top + rect.height / 2) - rect.top -
+                    size / 2 + 'px';
+                button.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove());
+            }
+
+            // 为所有按钮添加波纹效果
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('.btn-glass');
+                if (btn) {
+                    addRipple(e, btn);
+                }
+            });
+            document.addEventListener('touchstart', function(e) {
+                const btn = e.target.closest('.btn-glass');
+                if (btn && e.touches.length === 1) {
+                    addRipple(e.touches[0], btn);
+                }
+            }, { passive: true });
+
+            function shakeElement(el) {
+                el.classList.remove('shake');
+                void el.offsetWidth;
+                el.classList.add('shake');
+                el.addEventListener('animationend', function handler() {
+                    el.classList.remove('shake');
+                    el.removeEventListener('animationend', handler);
+                });
+            }
+
+            // ============ 弹窗1：所有权声明 ============
+            window.onModal1Confirm = function() {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                // 淡出弹窗1
+                overlay1.style.opacity = '0';
+                modal1.style.transform = 'translateY(30px) scale(0.92)';
+                modal1.style.opacity = '0';
+
+                setTimeout(() => {
+                    overlay1.classList.remove('active');
+                    overlay1.style.opacity = '';
+                    modal1.style.transform = '';
+                    modal1.style.opacity = '';
+                    isTransitioning = false;
+                    // 显示弹窗2
+                    showOverlay2();
+                }, 400);
+            };
+
+            // ============ 弹窗2：是否确定打开 ============
+            function showOverlay2() {
+                overlay2.classList.add('active');
+                // 初始状态由CSS的.active控制
+                setTimeout(() => {
+                    overlay2.querySelector('.glass-modal').style.transform = 'translateY(0) scale(1)';
+                    overlay2.querySelector('.glass-modal').style.opacity = '1';
+                }, 50);
+            }
+
+            window.onModal2Confirm = function() {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                cancelCount = 0;
+                // 淡出弹窗2
+                overlay2.style.opacity = '0';
+                modal2.style.transform = 'translateY(30px) scale(0.92)';
+                modal2.style.opacity = '0';
+
+                setTimeout(() => {
+                    overlay2.classList.remove('active');
+                    overlay2.style.opacity = '';
+                    modal2.style.transform = '';
+                    modal2.style.opacity = '';
+                    isTransitioning = false;
+                    // 显示主内容
+                    showMainContent();
+                }, 400);
+            };
+
+            window.onModal2Cancel = function() {
+                if (isTransitioning) return;
+                cancelCount++;
+                shakeElement(modal2);
+
+                if (cancelCount === 1) {
+                    showToast('请确定打开此网页 😏', 'toast-danger');
+                } else if (cancelCount === 2) {
+                    showToast('别挣扎了，点确定吧~', 'toast-danger');
+                    // 让弹窗脉冲
+                    overlay2.classList.add('persistent');
+                    setTimeout(() => overlay2.classList.remove('persistent'), 3000);
+                } else if (cancelCount >= 3) {
+                    showToast('你只能点确定 🤣', 'toast-danger');
+                    // 弹窗抖动更厉害
+                    modal2.style.animation = 'shake 0.5s ' + getComputedStyle(document.documentElement).getPropertyValue(
+                        '--transition-smooth').trim();
+                    setTimeout(() => {
+                        modal2.style.animation = '';
+                    }, 500);
+                }
+
+                // 短暂隐藏再显示
+                overlay2.style.opacity = '0.3';
+                modal2.style.transform = 'translateY(10px) scale(0.96)';
+                setTimeout(() => {
+                    overlay2.style.opacity = '';
+                    modal2.style.transform = 'translateY(0) scale(1)';
+                }, 300);
+            };
+
+            // ============ 主内容 ============
+            function showMainContent() {
+                mainContent.style.display = 'block';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        mainContent.classList.add('visible');
+                    });
+                });
+            }
+
+            // ============ 主内容按钮 ============
+            window.handleAgree = function() {
+                showToast('乖，这还差不多 👍', 'toast-success');
+            };
+
+            window.handleConfirm = function() {
+                showToast('对嘛，承认就好 ✅', 'toast-success');
+            };
+
+            window.handleDisagree = function() {
+                // 显示不同意弹窗
+                overlayDisagree.classList.add('active');
+                setTimeout(() => {
+                    modalDisagree.style.transform = 'translateY(0) scale(1)';
+                    modalDisagree.style.opacity = '1';
+                }, 50);
+                // 抖动主卡片
+                const heroCard = document.querySelector('.hero-card');
+                if (heroCard) shakeElement(heroCard);
+            };
+
+            // ============ 关闭不同意弹窗 ============
+            window.closeDisagreeModal = function() {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                overlayDisagree.style.opacity = '0';
+                modalDisagree.style.transform = 'translateY(30px) scale(0.92)';
+                modalDisagree.style.opacity = '0';
+                setTimeout(() => {
+                    overlayDisagree.classList.remove('active');
+                    overlayDisagree.style.opacity = '';
+                    modalDisagree.style.transform = '';
+                    modalDisagree.style.opacity = '';
+                    isTransitioning = false;
+                    showToast('再想想？🤔', 'toast-danger');
+                }, 400);
+            };
+
+            // ============ 初始化 ============
+            function init() {
+                // 弹窗1默认激活
+                overlay1.classList.add('active');
+                // 确保弹窗1的玻璃卡片有正确的初始动画状态
+                setTimeout(() => {
+                    if (overlay1.classList.contains('active')) {
+                        modal1.style.transform = 'translateY(0) scale(1)';
+                        modal1.style.opacity = '1';
+                    }
+                }, 80);
+
+                // 预设置弹窗2的初始隐藏状态
+                modal2.style.transform = 'translateY(30px) scale(0.92)';
+                modal2.style.opacity = '0';
+                modalDisagree.style.transform = 'translateY(30px) scale(0.92)';
+                modalDisagree.style.opacity = '0';
+            }
+
+            // ============ 防止意外关闭 ============
+            // 阻止在某些情况下关闭弹窗
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (overlay2.classList.contains('active') && !isTransitioning) {
+                        e.preventDefault();
+                        window.onModal2Cancel();
+                    }
+                }
+            });
+
+            // ============ 处理overlay点击背景关闭（仅弹窗3可关闭） ============
+            overlayDisagree.addEventListener('click', function(e) {
+                if (e.target === overlayDisagree) {
+                    window.closeDisagreeModal();
+                }
+            });
+
+            // 弹窗1和弹窗2点击背景不允许关闭（增强整蛊效果）
+            overlay1.addEventListener('click', function(e) {
+                if (e.target === overlay1) {
+                    shakeElement(modal1);
+                    showToast('请点击确定按钮', 'toast-danger');
+                }
+            });
+
+            overlay2.addEventListener('click', function(e) {
+                if (e.target === overlay2) {
+                    window.onModal2Cancel();
+                }
+            });
+
+            init();
+            console.log('%c🏗️ 佳宁亚飞 %c| %c网页已就绪',
+                'font-size:16px;font-weight:bold;color:#a78bfa;',
+                '',
+                'color:#b0b0c0;');
+            console.log('%c此网站为佳宁亚飞所有 ©2026',
+                'font-size:12px;color:#6366f1;');
+        })();
+    </script>
+</body>
+</html>
